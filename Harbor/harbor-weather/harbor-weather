@@ -1,0 +1,47 @@
+#!/bin/bash
+
+DIR="$HOME/.conky/harbor-weather"
+RC="$DIR/Harbor Weather"
+FETCH="$DIR/fetch_weather.py"
+RPAT="[c]onky .*harbor-weather/Harbor Weather$"
+FPAT="harbor-weather/fetch_weat[h]er.py"
+
+start_one() {
+    if pgrep -f "$RPAT" >/dev/null 2>&1; then
+        echo "Already running: $RC"
+    else
+        setsid conky -c "$RC" </dev/null >"$DIR/conky-harbor-weather.log" 2>&1 &
+        sleep 1
+        echo "Started: $RC"
+    fi
+}
+
+case "${1:-all}" in
+    weather)
+        start_one
+        ;;
+    all)
+        if pgrep -f "$FPAT" >/dev/null 2>&1; then
+            echo "Fetcher already running."
+        else
+            setsid python3 "$FETCH" </dev/null >"$DIR/fetch_weather.log" 2>&1 &
+            sleep 1
+            echo "Fetcher started."
+        fi
+        start_one
+        ;;
+    stop)
+        pkill -f "$RPAT" 2>/dev/null
+        pkill -f "$FPAT" 2>/dev/null
+        echo "Stopped."
+        ;;
+    status)
+        pids=$(pgrep -f "$RPAT" 2>/dev/null)
+        if [ -n "$pids" ]; then echo "Weather: $pids"; else echo "Weather: stopped"; fi
+        pids=$(pgrep -f "$FPAT" 2>/dev/null)
+        if [ -n "$pids" ]; then echo "Fetcher: $pids"; else echo "Fetcher: stopped"; fi
+        ;;
+    *)
+        echo "Usage: $0 {all|weather|stop|status}"
+        ;;
+esac

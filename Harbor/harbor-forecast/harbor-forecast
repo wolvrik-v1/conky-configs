@@ -1,0 +1,21 @@
+#!/bin/bash
+DIR="$HOME/.conky/harbor-forecast"
+RC="$DIR/Harbor Forecast"
+RPAT="[c]onky .*harbor-forecast/Harbor Forecast$"
+start_one() {
+    if pgrep -f "$RPAT" >/dev/null 2>&1; then
+        echo "Already running: $RC"
+    else
+        setsid conky -c "$RC" </dev/null >"$DIR/conky-harbor-forecast.log" 2>&1 &
+        sleep 1
+        echo "Started: $RC"
+    fi
+}
+case "${1:-all}" in
+    start|all) start_one ;;
+    stop) pkill -f "$RPAT" 2>/dev/null; echo "Stopped." ;;
+    status)
+        pids=$(pgrep -f "$RPAT" 2>/dev/null)
+        if [ -n "$pids" ]; then echo "Forecast: $pids"; else echo "Forecast: stopped"; fi ;;
+    *) echo "Usage: $0 {start|stop|status}" ;;
+esac

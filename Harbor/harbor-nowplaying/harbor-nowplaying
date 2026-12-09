@@ -1,0 +1,13 @@
+#!/bin/bash
+DIR="$HOME/.conky/harbor-nowplaying"
+RC="$DIR/Harbor Now Playing"
+RPAT="[c]onky .*harbor-nowplaying/Harbor Now Playing$"
+case "${1:-all}" in
+    start|all)
+        if pgrep -f "$RPAT" >/dev/null 2>&1; then echo "Already running: $RC"; else
+            setsid conky -c "$RC" </dev/null >"$DIR/conky-harbor-nowplaying.log" 2>&1 & sleep 1; echo "Started: $RC"; fi ;;
+    stop) pkill -f "$RPAT" 2>/dev/null; echo "Stopped." ;;
+    status)
+        pids=$(pgrep -f "$RPAT" 2>/dev/null); if [ -n "$pids" ]; then echo "Now Playing: $pids"; else echo "Now Playing: stopped"; fi ;;
+    *) echo "Usage: $0 {start|stop|status}" ;;
+esac

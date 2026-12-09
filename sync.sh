@@ -38,6 +38,13 @@ WindingRings		$HOME/.conky/WindingRings
 WindingRingsColor		$HOME/.conky/WindingRingsColor
 WindingRingsColorPianobar		$HOME/.conky/WindingRingsColorPianobar
 Japan			$HOME/.conky/Japan
+Harbor/harbor-clock		$HOME/.conky/harbor-clock
+Harbor/harbor-weather		$HOME/.conky/harbor-weather
+Harbor/harbor-radar		$HOME/.conky/harbor-radar
+Harbor/harbor-conditions		$HOME/.conky/harbor-conditions
+Harbor/harbor-forecast		$HOME/.conky/harbor-forecast
+Harbor/harbor-sunmoon		$HOME/.conky/harbor-sunmoon
+Harbor/harbor-nowplaying		$HOME/.conky/harbor-nowplaying
 "
 
 EXCL=()

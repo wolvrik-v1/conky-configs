@@ -1,0 +1,57 @@
+#!/bin/bash
+set -u
+
+BASE="$HOME/.conky"
+LOG="$HOME/.cache/conky/harbor-group.log"
+WIDGETS=(clock weather radar conditions forecast sunmoon nowplaying)
+
+mkdir -p "$(dirname "$LOG")"
+
+usage() {
+    echo "Usage: $0 {start|stop|restart|status}"
+}
+
+run_one() {
+    local action="$1" widget="$2" cmd
+    cmd="$BASE/harbor-$widget/harbor-$widget"
+    if [ ! -x "$cmd" ]; then
+        echo "Missing: $cmd"
+        return 1
+    fi
+    if [ "$action" = status ]; then
+        "$cmd" status
+    else
+        "$cmd" "$action" >>"$LOG" 2>&1
+    fi
+}
+
+start_all() {
+    local widget
+    echo "Starting Harbor"
+    for widget in "${WIDGETS[@]}"; do
+        run_one start "$widget"
+    done
+}
+
+stop_all() {
+    local widget
+    echo "Stopping Harbor"
+    for widget in "${WIDGETS[@]}"; do
+        run_one stop "$widget"
+    done
+}
+
+status_all() {
+    local widget
+    for widget in "${WIDGETS[@]}"; do
+        run_one status "$widget"
+    done
+}
+
+case "${1:-start}" in
+    start) start_all ;;
+    stop) stop_all ;;
+    restart) stop_all; sleep 1; start_all ;;
+    status) status_all ;;
+    *) usage; exit 1 ;;
+esac

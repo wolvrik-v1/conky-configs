@@ -78,6 +78,7 @@ monospace dial if HOOGE is missing; `DejaVu Sans Mono` is the closest stand-in.
 | `Japan/wallpapers/BodhiBronzeFade.jpg` + `.edj` | Japan | Recreated/varied by the author from an old screenshot of the original E17 Japan theme |
 | `Japan/wallpapers/BodhiEbonyWood.jpg` + `.edj` | Japan | Recreated/varied by the author from an old screenshot of the original E17 Japan theme |
 | `Japan/wallpapers/BodhiOakWood.jpg` + `.edj` | Japan | Recreated/varied by the author from an old screenshot of the original E17 Japan theme |
+| `Harbor/wallpapers/BodhiSail.jpg` + `.edj` | Harbor | Supplied for this collection; original upstream source not verified |
 
 Of the fifteen bundled wallpapers: three are AI-generated artwork the author
 made for the theme they belong to, one is an AI-generated scene obtained via
@@ -85,6 +86,8 @@ wallhaven.cc (credited to its uploader **Alx**), one is credited to
 **skyvictor79** via Pixabay, five are author-made recreations/variations
 inspired by the original E17 Japan theme, and five have no known origin. If you
 ever trace them, update this table — an honest "unknown" is better than a guess.
+The Harbor `BodhiSail` wallpaper and Edje variant were supplied for this
+collection; their original upstream source has not been verified.
 
 Note on the cyber wallpaper: the file bundled here is the unmodified image as
 downloaded. The copy actually set as the desktop background was run through a
@@ -128,6 +131,12 @@ repository are original work, except:
   own work. The bundled `pianobar_control.py` status bridge is shared with the
   author's wider Pianobar setup and was not written specifically for this
   collection.
+- **Harbor** is a nautical Lua/Cairo and Python collection built for this
+  repository. The renderers, fetchers, wrappers, and packaging are original work.
+  Live AIS data is provided by Open Waters AIS
+  (<https://openwaters.io/ais/>); weather and marine forecasts by Open-Meteo
+  (<https://open-meteo.com/>); alerts and marine products by the US National
+  Weather Service (<https://www.weather.gov/>). All three feeds are keyless.
 
 ## Licence note — the WindingRings themes
 
@@ -155,3 +164,6 @@ are not resized for the web.
 `cyber-deck/CyberdeckFamily-10-03-2026.png` captures all three Cyber widgets
 running at once against the bundled wallpaper, and stands in for separate
 per-theme captures of `cyber-deck`, `cyber-radar` and `cyber-atc`.
+
+`Harbor/screenshot.png` captures the full Harbor set running together over the
+bundled `BodhiSail` wallpaper.

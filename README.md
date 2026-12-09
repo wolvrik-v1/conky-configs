@@ -20,7 +20,9 @@ The themes are organised into **families** that share a visual language. The
 Etched-style stat/player/weather set; **Cyber** is green-on-black terminal;
 **Brass** is a round brass-instrument set on near-black. **Japan** is a Bodhi/Moksha
 wallpaper-and-Conky collection with dark and light clocks and Pianobar panels.
-**Classics** keep their original brand names.
+**Harbor** is a warm brass-and-sea-glass nautical set with weather, marine
+forecast, AIS traffic, sun/moon, and now playing. **Classics** keep their original
+brand names.
 
 | Theme | Family | Description |
 | :--- | :--- | :--- |
@@ -45,6 +47,7 @@ wallpaper-and-Conky collection with dark and light clocks and Pianobar panels.
 | **brasspianobar** | **Brass** | Round brass now-playing widget for pianobar: album art in the well, track / artist / album, progress sweep, pause/play state. |
 | **brassviz** | **Brass** | Round brass audio spectrum visualiser driven by CAVA: twelve radial bands, a live level rail and peak-hold markers. |
 | **Japan** | **Japan** | Bodhi/Moksha wallpaper-and-Conky collection: five custom wallpapers with Edje variants, dark Jump Hour and light clocks, and matching dark/light Pianobar now-playing panels. [**Download zip**](Japan/Japan-conky.zip) |
+| **Harbor** | **Harbor** | Nautical instrument set: brass clock, current weather and marine forecast, AIS radar plus vessel board, paged traffic conditions, sun/moon, and now playing. Keyless Open Waters AIS + Open-Meteo/NWS feeds. [**Download zip**](Harbor/Harbor-conky.zip) |
 
 > **Two notes on the WindingRings colour pair.** They are meant to own a whole
 > screen: the clock and rings are a single full-screen `1920x1080` dock window
@@ -115,6 +118,12 @@ examples in `Japan/screenshots/`:
 
 ![Japan collection](Japan/screenshot.png)
 
+### Harbor
+
+The full nautical set running together over the bundled `BodhiSail` wallpaper:
+
+![Harbor collection](Harbor/screenshot.png)
+
 ## Installation
 
 1. **Install dependencies** (Debian/Ubuntu/Mint):
@@ -132,6 +141,10 @@ examples in `Japan/screenshots/`:
    cp -r ~/conky-configs/{metal-sysmon,metal-clock,clockwidget,clockwork-alchemist,bionic,WindingRings,WindingRingsColor,WindingRingsColorPianobar,cyber-deck,cyber-radar,cyber-atc,etched,orrery-brass,brasspianobar,brassviz,brass-sysmon,brass-lyrics,Japan} ~/.conky/
    # install the ~/.config themes (pianobar players + weather API widget)
    cp -r ~/conky-configs/{metal-pianobar,etched-pianobar,etched-weather} ~/.config/
+   # Harbor installs flat, with its group wrapper kept at ~/.conky/Harbor
+   cp -r ~/conky-configs/Harbor/harbor-* ~/.conky/
+   cp ~/conky-configs/Harbor/Harbor ~/.conky/Harbor
+   chmod +x ~/.conky/Harbor ~/.conky/harbor-*/harbor-*
    ```
 3. **Run a theme**: most ship a `./<name>` start/stop/restart wrapper, or launch with:
    ```bash
@@ -144,6 +157,7 @@ examples in `Japan/screenshots/`:
 ```bash
 cd ~/conky-configs
 ./sync.sh --apply    # pull changes from the live widget dirs into the tree
+./Harbor/build-zip.sh  # rebuild the group zip if Harbor changed
 git add .
 git commit -m "Update: ..."
 git push

@@ -1,0 +1,57 @@
+#!/bin/bash
+
+DIR="$HOME/.conky/harbor-radar"
+RP="$DIR/Harbor Radar"
+BP="$DIR/Harbor Board"
+FETCH="$DIR/fetch_ais.py"
+RPAT="[c]onky .*harbor-radar/Harbor Radar$"
+BPAT="[c]onky .*harbor-radar/Harbor Board$"
+FPAT="harbor-radar/fetch_a[i]s.py"
+
+start_one() {
+    local rc="$1" pat="$2"
+    if pgrep -f "$pat" >/dev/null 2>&1; then
+        echo "Already running: $rc"
+    else
+        setsid conky -c "$rc" </dev/null >"$DIR/conky-$(basename "$rc" | tr ' ' '-' | tr '[:upper:]' '[:lower:]').log" 2>&1 &
+        sleep 1
+        echo "Started: $rc"
+    fi
+}
+
+case "${1:-all}" in
+    radar)
+        start_one "$RP" "$RPAT"
+        ;;
+    board)
+        start_one "$BP" "$BPAT"
+        ;;
+    all)
+        if pgrep -f "$FPAT" >/dev/null 2>&1; then
+            echo "Fetcher already running."
+        else
+            setsid python3 "$FETCH" </dev/null >"$DIR/fetch_ais.log" 2>&1 &
+            sleep 1
+            echo "Fetcher started."
+        fi
+        start_one "$RP" "$RPAT"
+        start_one "$BP" "$BPAT"
+        ;;
+    stop)
+        pkill -f "$RPAT" 2>/dev/null
+        pkill -f "$BPAT" 2>/dev/null
+        pkill -f "$FPAT" 2>/dev/null
+        echo "Stopped."
+        ;;
+    status)
+        for pair in "Radar:$RPAT" "Board:$BPAT" "Fetcher:$FPAT"; do
+            label="${pair%%:*}"
+            pat="${pair#*:}"
+            pids=$(pgrep -f "$pat" 2>/dev/null)
+            if [ -n "$pids" ]; then echo "$label: $pids"; else echo "$label: stopped"; fi
+        done
+        ;;
+    *)
+        echo "Usage: $0 {all|radar|board|stop|status}"
+        ;;
+esac
