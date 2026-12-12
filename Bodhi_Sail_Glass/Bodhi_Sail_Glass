@@ -1,0 +1,62 @@
+#!/bin/bash
+set -u
+
+BASE="$HOME/.conky/Bodhi_Sail_Glass"
+LOG="$HOME/.cache/conky/bodhi-sail-glass.log"
+CLOCK_RC="$BASE/clock/bodhi_sail_glass_clock.conf"
+PIANOBAR_RC="$BASE/pianobar/bodhi_sail_glass_pianobar.conf"
+CLOCK_PAT='[c]onky .*Bodhi_Sail_Glass/clock/bodhi_sail_glass_clock.conf$'
+PIANO_PAT='[c]onky .*Bodhi_Sail_Glass/pianobar/bodhi_sail_glass_pianobar.conf$'
+
+mkdir -p "$(dirname "$LOG")"
+
+usage() {
+    echo "Usage: $0 {start|stop|restart|status}"
+}
+
+run_one() {
+    local action="$1" name="$2" rc="$3" pat="$4"
+    case "$action" in
+        start)
+            if pgrep -f "$pat" >/dev/null 2>&1; then
+                echo "Already running: $name"
+            else
+                setsid conky -c "$rc" </dev/null >>"$LOG" 2>&1 &
+                sleep 1
+                echo "Started: $name"
+            fi
+            ;;
+        stop)
+            pkill -f "$pat" 2>/dev/null
+            echo "Stopped: $name"
+            ;;
+        status)
+            local pids
+            pids=$(pgrep -f "$pat" 2>/dev/null)
+            if [ -n "$pids" ]; then echo "$name: $pids"; else echo "$name: stopped"; fi
+            ;;
+    esac
+}
+
+start_all() {
+    run_one start clock "$CLOCK_RC" "$CLOCK_PAT"
+    run_one start pianobar "$PIANOBAR_RC" "$PIANO_PAT"
+}
+
+stop_all() {
+    run_one stop clock "$CLOCK_RC" "$CLOCK_PAT"
+    run_one stop pianobar "$PIANOBAR_RC" "$PIANO_PAT"
+}
+
+status_all() {
+    run_one status clock "$CLOCK_RC" "$CLOCK_PAT"
+    run_one status pianobar "$PIANOBAR_RC" "$PIANO_PAT"
+}
+
+case "${1:-start}" in
+    start) start_all ;;
+    stop) stop_all ;;
+    restart) stop_all; sleep 1; start_all ;;
+    status) status_all ;;
+    *) usage; exit 1 ;;
+esac

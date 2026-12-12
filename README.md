@@ -4,10 +4,10 @@ A collection of handcrafted **Lua/Cairo** Conky themes (modern `conky.config = {
 `conky.text = [[...]]` syntax, tested on **Conky 1.12.2**, Bodhi Linux / Moksha).
 Free to use, modify, and share.
 
-> Several of these were built together with AI assistants over many live-tuning
-> sessions, from original community designs, and **four of the bundled
-> wallpapers are AI-generated artwork**. Full per-file provenance — source
-> designs, AI contributions, third-party fonts and artwork — is recorded in
+> I build these openly with AI assistance. I make them for fun and for my own
+> Bodhi Linux / Moksha desktop, then share them in case anyone else would like
+> to use them too. Full per-file provenance — source designs, AI contributions,
+> third-party fonts and artwork — is recorded in
 > [`ATTRIBUTION.md`](ATTRIBUTION.md).
 
 **Downloads:** themes that ship a ready-to-run package have a **zip download**
@@ -48,6 +48,8 @@ brand names.
 | **brassviz** | **Brass** | Round brass audio spectrum visualiser driven by CAVA: twelve radial bands, a live level rail and peak-hold markers. |
 | **Japan** | **Japan** | Bodhi/Moksha wallpaper-and-Conky collection: five custom wallpapers with Edje variants, dark Jump Hour and light clocks, and matching dark/light Pianobar now-playing panels. [**Download zip**](Japan/Japan-conky.zip) |
 | **Harbor** | **Harbor** | Nautical instrument set: brass clock, current weather and marine forecast, AIS radar plus vessel board, paged traffic conditions, sun/moon, and now playing. Keyless Open Waters AIS + Open-Meteo/NWS feeds. [**Download zip**](Harbor/Harbor-conky.zip) |
+
+| **Bodhi_Sail_Glass** | **Bodhi Sail Glass** | Stained-glass Bodhi/Moksha wallpaper + analog clock + Pianobar now-playing panel (Lua/Cairo). [**Download zip**](Bodhi_Sail_Glass/Bodhi_Sail_Glass-conky.zip) |
 
 > **Two notes on the WindingRings colour pair.** They are meant to own a whole
 > screen: the clock and rings are a single full-screen `1920x1080` dock window
@@ -117,6 +119,10 @@ Main pairing from the collection, with five more full-resolution wallpaper/theme
 examples in `Japan/screenshots/`:
 
 ![Japan collection](Japan/screenshot.png)
+
+### Bodhi_Sail_Glass
+
+![Bodhi Sail Glass](Bodhi_Sail_Glass/screenshot.png)
 
 ### Harbor
 

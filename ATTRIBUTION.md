@@ -79,6 +79,7 @@ monospace dial if HOOGE is missing; `DejaVu Sans Mono` is the closest stand-in.
 | `Japan/wallpapers/BodhiEbonyWood.jpg` + `.edj` | Japan | Recreated/varied by the author from an old screenshot of the original E17 Japan theme |
 | `Japan/wallpapers/BodhiOakWood.jpg` + `.edj` | Japan | Recreated/varied by the author from an old screenshot of the original E17 Japan theme |
 | `Harbor/wallpapers/BodhiSail.jpg` + `.edj` | Harbor | Supplied for this collection; original upstream source not verified |
+| `Bodhi_Sail_Glass/wallpapers/BodhiSailStainedGlass.jpg` + `.edj` | Bodhi_Sail_Glass | Supplied for this package; original upstream source/provenance not verified |
 
 Of the fifteen bundled wallpapers: three are AI-generated artwork the author
 made for the theme they belong to, one is an AI-generated scene obtained via
@@ -137,6 +138,13 @@ repository are original work, except:
   (<https://openwaters.io/ais/>); weather and marine forecasts by Open-Meteo
   (<https://open-meteo.com/>); alerts and marine products by the US National
   Weather Service (<https://www.weather.gov/>). All three feeds are keyless.
+
+- **Bodhi_Sail_Glass** is a small Lua/Cairo wallpaper-and-Conky package for
+  Bodhi Linux / Moksha. The clock and Pianobar panel code and packaging are
+  original work for this repository, created and tuned with AI assistance and
+  tested by hand. The matching `BodhiSailStainedGlass` wallpaper/Edje files and
+  screenshot were supplied for this package; their original upstream
+  source/provenance has not been verified.
 
 ## Licence note — the WindingRings themes
 
