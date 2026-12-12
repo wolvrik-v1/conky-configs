@@ -175,3 +175,16 @@ per-theme captures of `cyber-deck`, `cyber-radar` and `cyber-atc`.
 
 `Harbor/screenshot.png` captures the full Harbor set running together over the
 bundled `BodhiSail` wallpaper.
+
+## Mars
+
+- `Bodhi_Mars/wallpapers/BodhiMars.jpg` / `.edj`
+  - Source/provenance: user-provided Bodhi/Mars wallpaper asset; exact upstream/original author record is unknown in this repo.
+  - Included in this repo for use with the Mars Conky family.
+
+- Mars weather/fetcher data sources used by `Bodhi_Mars/` scripts:
+  - NASA/JPL-Caltech/CAB(CSIC-INTA) MEDA data via NASA PDS Atmospheres Node (Mars 2020 / Perseverance MEDA archive).
+  - Sol Index API fallback: https://api.solindex.net/
+  - NASA Mars 2020 raw image feed: https://mars.nasa.gov/
+
+- Conky/Lua/Python widget code in `Bodhi_Mars/` is original to this repo's Mars family work (with AI assistance, as noted in package README), and is covered by the repo GPL-3.0 license.

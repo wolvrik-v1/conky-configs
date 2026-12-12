@@ -1,0 +1,61 @@
+#!/bin/bash
+
+DIR="$HOME/.conky/Bodhi_Mars/mars-perseverance"
+RC="$DIR/Mars Perseverance"
+CONKY_PATTERN="[c]onky .*Bodhi_Mars/mars-perseverance/Mars Perseverance$"
+FETCH_PATTERN="Bodhi_Mars/mars-perseverance/fetch_perseverance[.]py"
+
+start_fetcher() {
+    if ! pgrep -f "$FETCH_PATTERN" >/dev/null 2>&1; then
+        setsid python3 "$DIR/fetch_perseverance.py" >>"$DIR/fetcher.log" 2>&1 &
+        sleep 1
+    fi
+}
+
+stop_fetcher() {
+    pkill -f "$FETCH_PATTERN" 2>/dev/null
+}
+
+case "${1:-start}" in
+    start)
+        start_fetcher
+        if pgrep -f "$CONKY_PATTERN" >/dev/null 2>&1; then
+            echo "Already running."
+        else
+            setsid conky -c "$RC" </dev/null >"$DIR/conky.log" 2>&1 &
+            sleep 1
+            echo "Started."
+        fi
+        ;;
+    stop)
+        pkill -f "$CONKY_PATTERN" 2>/dev/null
+        stop_fetcher
+        echo "Stopped."
+        ;;
+    restart)
+        pkill -f "$CONKY_PATTERN" 2>/dev/null
+        stop_fetcher
+        sleep 0.5
+        start_fetcher
+        setsid conky -c "$RC" </dev/null >"$DIR/conky.log" 2>&1 &
+        sleep 1
+        echo "Restarted."
+        ;;
+    status)
+        PIDS=$(pgrep -f "$CONKY_PATTERN" 2>/dev/null)
+        FPIDS=$(pgrep -f "$FETCH_PATTERN" 2>/dev/null)
+        if [ -n "$PIDS" ]; then
+            echo "Running: $PIDS"
+        else
+            echo "Stopped."
+        fi
+        if [ -n "$FPIDS" ]; then
+            echo "Fetcher running: $FPIDS"
+        else
+            echo "Fetcher stopped."
+        fi
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        ;;
+esac

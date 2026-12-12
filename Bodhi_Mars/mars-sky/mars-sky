@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -u
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+RC="$DIR/Mars Sky"
+FETCH="$DIR/compute_sky.py"
+CONKY_PATTERN="[c]onky .*Bodhi_Mars/mars-sky/Mars Sky$"
+FETCH_PATTERN="Bodhi_Mars/mars-sky/compute_sky[.]py"
+CLOG="$DIR/conky.log"
+FLOG="$DIR/fetcher.log"
+
+start_fetcher() {
+    if pgrep -f "$FETCH_PATTERN" >/dev/null 2>&1; then
+        return 0
+    fi
+    nohup python3 "$FETCH" >>"$FLOG" 2>&1 &
+}
+
+start() {
+    start_fetcher
+    if pgrep -f "$CONKY_PATTERN" >/dev/null 2>&1; then
+        echo "Already running."
+        return 0
+    fi
+    nohup conky -c "$RC" >>"$CLOG" 2>&1 &
+    sleep 1
+    if pgrep -f "$CONKY_PATTERN" >/dev/null 2>&1; then
+        echo "Started."
+    else
+        echo "Failed to start; see $CLOG"
+        return 1
+    fi
+}
+
+stop() {
+    pkill -f "$CONKY_PATTERN" >/dev/null 2>&1 || true
+    pkill -f "$FETCH_PATTERN" >/dev/null 2>&1 || true
+    echo "Stopped."
+}
+
+status() {
+    if pgrep -f "$CONKY_PATTERN" >/dev/null 2>&1; then
+        echo "Running: $(pgrep -f "$CONKY_PATTERN" | tr '\n' ' ')"
+    else
+        echo "Not running."
+    fi
+    if pgrep -f "$FETCH_PATTERN" >/dev/null 2>&1; then
+        echo "Fetcher running: $(pgrep -f "$FETCH_PATTERN" | tr '\n' ' ')"
+    else
+        echo "Fetcher not running."
+    fi
+}
+
+case "${1:-start}" in
+    start) start ;;
+    stop) stop ;;
+    restart) stop; sleep 1; start ;;
+    status) status ;;
+    all) start ;;
+    *) echo "Usage: $0 {start|stop|restart|status}" ; exit 2 ;;
+esac

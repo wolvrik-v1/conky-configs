@@ -39,6 +39,7 @@ WindingRingsColor		$HOME/.conky/WindingRingsColor
 WindingRingsColorPianobar		$HOME/.conky/WindingRingsColorPianobar
 Japan			$HOME/.conky/Japan
 Bodhi_Sail_Glass	$HOME/.conky/Bodhi_Sail_Glass
+Bodhi_Mars	$HOME/.conky/Bodhi_Mars
 Harbor/harbor-clock		$HOME/.conky/harbor-clock
 Harbor/harbor-weather		$HOME/.conky/harbor-weather
 Harbor/harbor-radar		$HOME/.conky/harbor-radar

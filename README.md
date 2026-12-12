@@ -50,6 +50,7 @@ brand names.
 | **Harbor** | **Harbor** | Nautical instrument set: brass clock, current weather and marine forecast, AIS radar plus vessel board, paged traffic conditions, sun/moon, and now playing. Keyless Open Waters AIS + Open-Meteo/NWS feeds. [**Download zip**](Harbor/Harbor-conky.zip) |
 
 | **Bodhi_Sail_Glass** | **Bodhi Sail Glass** | Stained-glass Bodhi/Moksha wallpaper + analog clock + Pianobar now-playing panel (Lua/Cairo). [**Download zip**](Bodhi_Sail_Glass/Bodhi_Sail_Glass-conky.zip) |
+| **Bodhi_Mars** | **Mars** | Mars mission-instrument family (LMST/Earth clocks, sol, weather, sky, rover, camera, comms, pianobar) for the BodhiMars wallpaper (Lua/Cairo + Python fetchers). [**Download zip**](Bodhi_Mars/Bodhi_Mars-conky.zip) |
 
 > **Two notes on the WindingRings colour pair.** They are meant to own a whole
 > screen: the clock and rings are a single full-screen `1920x1080` dock window
@@ -123,6 +124,10 @@ examples in `Japan/screenshots/`:
 ### Bodhi_Sail_Glass
 
 ![Bodhi Sail Glass](Bodhi_Sail_Glass/screenshot.png)
+
+### Bodhi_Mars
+
+![Mars](Bodhi_Mars/screenshot.png)
 
 ### Harbor
 
